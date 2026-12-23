@@ -33,7 +33,7 @@ locals {
 resource "azurerm_resource_group" "wing" {
   name     = local.wing_id
   location = var.location
-  tags     = local.tags
+  tags     = merge(local.tags, { cleaned_by = var.owner })
 }
 
 resource "azurerm_storage_account" "pantry" {
@@ -42,7 +42,7 @@ resource "azurerm_storage_account" "pantry" {
   location                 = azurerm_resource_group.wing.location
   account_tier             = "Standard"
   account_replication_type = "LRS"
-
+  https_traffic_only_enabled = true
   tags = local.tags
 
   static_website {
